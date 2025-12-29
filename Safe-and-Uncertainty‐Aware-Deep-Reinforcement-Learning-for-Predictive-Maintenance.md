@@ -239,6 +239,82 @@ The Gymnasium environment includes:
 - Risk-aware feedback  
 
 ### Observation Vector
+[s1, s2, s3, s4, load, μ_RUL, σ_RUL]
+
+
+### Info Dictionary
+{
+"p_unsafe": float,
+"constraint_cost": float,
+"x_true": float,
+"failed": bool
+}
+
+
+---
+
+## Training Methodology
+
+1. Generate simulated degradation episodes  
+2. Train ensemble RUL predictor  
+3. Integrate uncertainty into RL state  
+4. Train PPO-Lagrangian agent  
+5. Adaptively update Lagrange multiplier  
+6. Evaluate learned maintenance policies  
+
+---
+
+## Evaluation and Testing Plan
+
+### Performance Metrics
+
+- Average cumulative reward  
+- Failure rate  
+- Mean downtime  
+- Policy stability  
+
+### Risk Metrics
+
+- Average constraint cost  
+- Probability of unsafe operation  
+- Constraint violation frequency  
+
+### Baselines
+
+- Reactive maintenance  
+- Threshold-based RUL policy  
+- RL without uncertainty  
+- RL without safety constraints  
+
+---
+
+## Expected Contributions
+
+- A unified framework for **uncertainty-aware and safe PdM**
+- Scalable risk quantification integrated into RL
+- A reproducible CMDP benchmark environment
+- Empirical insights into safe maintenance decision-making
+
+---
+
+## Reproducibility and Project Structure
+pdm_safe_rl/
+├── src/
+│ ├── data/
+│ ├── env/
+│ └── rl/
+├── models/
+│ └── ensemble_rul_sim/
+├── runs/
+├── docs/
+└── README.md
+
+
+---
+
+## Summary
+
+This research establishes a principled pathway from **uncertainty modeling → risk quantification → safe reinforcement learning** for predictive maintenance. By embedding probabilistic reasoning directly into the RL loop, the framework advances PdM toward **trustworthy, deployable decision-making systems**.
 
 
 
