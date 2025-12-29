@@ -228,6 +228,7 @@ The Lagrange multiplier `λ` is updated using dual ascent to enforce safety.
 
 ---
 
+
 ## Environment Design
 
 The Gymnasium environment includes:
