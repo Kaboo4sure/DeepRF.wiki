@@ -1,8 +1,8 @@
-Welcome to Safe and Uncertainty-Aware Deep Reinforcement Learning for Predictive Maintenance
+Welcome to Risk and Uncertainty-Aware Deep Reinforcement Learning for Predictive Maintenance
 
-# 🧠 Safe and Uncertainty-Aware Deep Reinforcement Learning for Predictive Maintenance
+## 🧠 Risk and Uncertainty-Aware Deep Reinforcement Learning for Predictive Maintenance
 
-## Purpose and Motivation
+### Purpose and Motivation
 
 Predictive Maintenance (PdM) aims to optimize maintenance decisions by anticipating equipment degradation and failure. Traditional PdM approaches typically rely on supervised Remaining Useful Life (RUL) prediction models that provide point estimates, but they fail to explicitly represent uncertainty and operational risk.
 
