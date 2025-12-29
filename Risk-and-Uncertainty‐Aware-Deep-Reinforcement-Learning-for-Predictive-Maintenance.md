@@ -12,7 +12,7 @@ In real industrial systems, maintenance decisions must be:
 - **Risk-sensitive** (avoid catastrophic failures)
 - **Sequential and adaptive** (decisions evolve over time)
 
-This research proposes a **Safe and Uncertainty-Aware Deep Reinforcement Learning (DRL)** framework that explicitly integrates:
+This research proposes a **Risk and Uncertainty-Aware Deep Reinforcement Learning (DRL)** framework that explicitly integrates:
 
 - Probabilistic RUL estimation  
 - Risk quantification  
