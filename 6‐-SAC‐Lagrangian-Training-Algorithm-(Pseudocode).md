@@ -1,3 +1,4 @@
+SAC‐Lagrangian Training Algorithm (Pseudocode)
 ```text
 Initialize policy πθ
 Initialize Q-networks Qφ1, Qφ2
