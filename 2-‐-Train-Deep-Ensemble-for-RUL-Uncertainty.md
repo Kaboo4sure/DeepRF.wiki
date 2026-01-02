@@ -1,6 +1,6 @@
 
-Algorithm 2A: Train Deep Ensemble for RUL Uncertainty
-
+Train Deep Ensemble for RUL Uncertainty
+```
 Input:
     D = {(x_i, y_i)}_{i=1..N}          # training dataset
     M                                 # number of ensemble models
