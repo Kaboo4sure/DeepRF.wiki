@@ -1,46 +1,46 @@
-Initialize policy pi_theta
-Initialize Q-networks Q_phi1, Q_phi2
-Initialize target networks Qbar_phi1, Qbar_phi2
+Initialize policy πθ
+Initialize Q-networks Qφ1, Qφ2
+Initialize target networks Q̄φ1, Q̄φ2
 Initialize replay buffer D
-Initialize Lagrange multiplier lambda >= 0
+Initialize Lagrange multiplier λ ≥ 0
 
 for episode = 1 to N do
     Reset environment
-    Observe initial state s0
+    Observe initial state s₀
 
     for t = 0 to T do
-        Sample action_hook a_t ~ pi_theta(a_t | s_t)
-        Execute action a_t
+        Sample action aₜ ~ πθ(aₜ | sₜ)
+        Execute action aₜ
         Observe:
-            reward r_t
-            cost c_t = p_unsafe(t)
-            next state s_{t+1}
+            reward rₜ
+            cost cₜ = p_unsafe(t)
+            next state sₜ₊₁
 
-        Store transition (s_t, a_t, r_t, c_t, s_{t+1}) in replay buffer D
+        Store transition (sₜ, aₜ, rₜ, cₜ, sₜ₊₁) in replay buffer D
 
         if |D| > batch_size then
             Sample minibatch from D
 
             # Critic update (reward)
-            y_r = r + gamma * (min(Qbar_phi1, Qbar_phi2) + alpha * H(pi))
+            yᵣ = r + γ · (min(Q̄φ1, Q̄φ2) + α · H(π))
 
             # Critic update (cost)
-            y_c = c + gamma * C_bar
+            y𝚌 = c + γ · C̄
 
-            Update Q_phi1, Q_phi2 using:
-                (y_r - lambda * y_c)
+            Update Qφ1, Qφ2 using:
+                (yᵣ − λ · y𝚌)
 
             # Actor update
-            Update pi_theta to maximize:
-                E[ Q_phi(s, a)
-                   - lambda * C(s, a)
-                   + alpha * H(pi) ]
+            Update πθ to maximize:
+                E[ Qφ(s, a)
+                  − λ · C(s, a)
+                  + α · H(π) ]
 
             # Dual (Lagrange multiplier) update
-            lambda = max(0, lambda + alpha_lambda * (Jc_hat - d))
+            λ ← max(0, λ + α_λ · (Ĵ𝚌 − d))
 
             # Target network update
-            Qbar = tau * Q + (1 - tau) * Qbar
+            Q̄ ← τ · Q + (1 − τ) · Q̄
         end if
     end for
 end for
