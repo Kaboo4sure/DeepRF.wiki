@@ -1,5 +1,5 @@
 Algorithm 2B: Compute Uncertainty and Risk from Ensemble
-
+```
 Input:
     Ensemble {f_m} for m = 1..M
     State features x_t (sensor readings + load)
@@ -21,3 +21,4 @@ Procedure:
     p_unsafe_t = (1/M) * sum_m indicator(y_m < RUL_min)
 
     Return (mu_RUL_t, sigma_RUL_t, p_unsafe_t)
+```
