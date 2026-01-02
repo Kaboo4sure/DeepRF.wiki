@@ -1,46 +1,46 @@
-Initialize policy πθ
-Initialize Q-networks Qφ1, Qφ2
-Initialize target networks Q̄φ1, Q̄φ2
+Initialize policy pi_theta
+Initialize Q-networks Q_phi1, Q_phi2
+Initialize target networks Qbar_phi1, Qbar_phi2
 Initialize replay buffer D
-Initialize Lagrange multiplier λ ≥ 0
+Initialize Lagrange multiplier lambda >= 0
 
 for episode = 1 to N do
     Reset environment
-    Observe initial state s₀
+    Observe initial state s0
 
     for t = 0 to T do
-        Sample action aₜ ~ πθ(aₜ | sₜ)
-        Execute action aₜ
+        Sample action_hook a_t ~ pi_theta(a_t | s_t)
+        Execute action a_t
         Observe:
-            reward rₜ
-            cost cₜ = p_unsafe(t)
-            next state sₜ₊₁
+            reward r_t
+            cost c_t = p_unsafe(t)
+            next state s_{t+1}
 
-        Store transition (sₜ, aₜ, rₜ, cₜ, sₜ₊₁) in replay buffer D
+        Store transition (s_t, a_t, r_t, c_t, s_{t+1}) in replay buffer D
 
         if |D| > batch_size then
             Sample minibatch from D
 
             # Critic update (reward)
-            yᵣ = r + γ · (min(Q̄φ1, Q̄φ2) + α · H(π))
+            y_r = r + gamma * (min(Qbar_phi1, Qbar_phi2) + alpha * H(pi))
 
             # Critic update (cost)
-            y𝚌 = c + γ · C̄
+            y_c = c + gamma * C_bar
 
-            Update Qφ1, Qφ2 using:
-                (yᵣ − λ · y𝚌)
+            Update Q_phi1, Q_phi2 using:
+                (y_r - lambda * y_c)
 
             # Actor update
-            Update πθ to maximize:
-                E[ Qφ(s, a)
-                  − λ · C(s, a)
-                  + α · H(π) ]
+            Update pi_theta to maximize:
+                E[ Q_phi(s, a)
+                   - lambda * C(s, a)
+                   + alpha * H(pi) ]
 
             # Dual (Lagrange multiplier) update
-            λ ← max(0, λ + α_λ · (Ĵ𝚌 − d))
+            lambda = max(0, lambda + alpha_lambda * (Jc_hat - d))
 
             # Target network update
-            Q̄ ← τ · Q + (1 − τ) · Q̄
+            Qbar = tau * Q + (1 - tau) * Qbar
         end if
     end for
 end for
