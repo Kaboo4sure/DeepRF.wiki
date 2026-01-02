@@ -12,7 +12,7 @@ Input:
     GAE parameter lambda_GAE
 
 Output:
-    Safe policy pi(a | s; theta)
+    Safe policy π(a|s; θ)
 
 Initialize:
     Policy parameters theta
