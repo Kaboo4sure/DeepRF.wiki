@@ -1,3 +1,4 @@
+```text
 Initialize policy πθ
 Initialize Q-networks Qφ1, Qφ2
 Initialize target networks Q̄φ1, Q̄φ2
@@ -44,3 +45,4 @@ for episode = 1 to N do
         end if
     end for
 end for
+```
